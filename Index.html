@@ -1,0 +1,48 @@
+ <!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Licznik dni od wydarzenia</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 80px;
+        background: #f5f5f5;
+    }
+    #counter {
+        font-size: 48px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    #description {
+        font-size: 22px;
+        color: #444;
+    }
+</style>
+</head>
+<body>
+
+<div id="counter">...</div>
+<div id="description">...</div>
+
+<script>
+    // USTAW SWOJĄ DATĘ I OPIS
+    const startDate = new Date("2025-11-25"); 
+    const description = "czas od kiedy nie dziala oświetlenie na.ul Paderewskiego";
+
+    function updateCounter() {
+        const now = new Date();
+        const diffDays = Math.floor((now - startDate) / (1000  60  60 * 24));
+
+        document.getElementById("counter").innerText =
+            diffDays + " dni";
+        document.getElementById("description").innerText =
+            description;
+    }
+
+    updateCounter();
+</script>
+
+</body>
+</html>
